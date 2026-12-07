@@ -1,38 +1,29 @@
 # tensorflow-scripting
-Py scripts using tensorflow for various ML tasks
 
+Notebooks and scripts from working through image classification with TensorFlow and Keras, from a first sequential network up to transfer learning on chest X-rays.
 
-So I've been running different machine learning tests in this one. The set up is real finicky. Here is what I'm on currently. 
+## What's inside
 
-py3.8
+| File | What it covers |
+|---|---|
+| `theoretical_drug_test.py` | A first sequential network on synthetic data, plus saving and loading a model |
+| `dogs_and_cats.ipynb` | Two-class image classification, then fine-tuning a pretrained VGG16 to tell only cats from dogs |
+| `pneumonia_detector.ipynb` | Classifying lung X-rays as healthy, viral pneumonia or bacterial pneumonia |
+| `googlenet_pneumo.ipynb`, `googlenet_test.ipynb` | The same pneumonia task with a GoogLeNet-style (Inception) architecture |
 
-venv
-https://docs.python.org/3/library/venv.html
+## Data
 
-tensorflow
-https://www.tensorflow.org/install/pip#virtual-environment-install
+The datasets are not in the repo. Download them from Kaggle:
 
-jupyter lab
-https://jupyter.org/install
+- Chest X-rays: [Bacterial / Viral Pneumonia / Normal](https://www.kaggle.com/kostasdiamantaras/chest-xrays-bacterial-viral-pneumonia-normal?select=labels_train.csv)
+- Cats and dogs: [Dogs vs. Cats Redux](https://www.kaggle.com/c/dogs-vs-cats-redux-kernels-edition/data?select=train.zip)
 
+## Setup
 
+Written in 2020 on Windows with Python 3.8.
 
-GPU
-cuDNN 7.6.5
-CUDA Toolkit 10.1 
-!!!I couldn't hook up all the necessary CUDA dlls with PATH set up so I had to copy them to Windows\System32 
+1. Create a [virtual environment](https://docs.python.org/3/library/venv.html) (`run_venv.bat` activates it).
+2. Install [TensorFlow](https://www.tensorflow.org/install/pip#virtual-environment-install) and [JupyterLab](https://jupyter.org/install).
+3. For GPU training: CUDA Toolkit 10.1 and cuDNN 7.6.5.
 
-
-DATA
-lungs:
-https://www.kaggle.com/kostasdiamantaras/chest-xrays-bacterial-viral-pneumonia-normal?select=labels_train.csv
-
-
-cats and dogs data set
-https://www.kaggle.com/c/dogs-vs-cats-redux-kernels-edition/data?select=train.zip
-
-theoretical_drug_test - bunch of syntax. putting together first sequential network. loading, saving the model.
-
-dogs_and_cats - images. teaching network to tell 2 classes and using pretrained VGG16 to classify only those
-
-pneumonia_detector - now we have bunch of lung scans. Healthy lungs and with viral and bacterial pneumonia. 
+**GPU note:** if TensorFlow cannot find the CUDA DLLs even with `PATH` set, copying them into `Windows\System32` works as a last resort.
