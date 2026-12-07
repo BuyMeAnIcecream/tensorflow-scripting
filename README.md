@@ -7,9 +7,12 @@ Notebooks and scripts from working through image classification with TensorFlow 
 | File | What it covers |
 |---|---|
 | `theoretical_drug_test.py` | A first sequential network on synthetic data, plus saving and loading a model |
-| `dogs_and_cats.ipynb` | Two-class image classification, then fine-tuning a pretrained VGG16 to tell only cats from dogs |
-| `pneumonia_detector.ipynb` | Classifying lung X-rays as healthy, viral pneumonia or bacterial pneumonia |
-| `googlenet_pneumo.ipynb`, `googlenet_test.ipynb` | The same pneumonia task with a GoogLeNet-style (Inception) architecture |
+| `dogs_and_cats.ipynb` | A small CNN from scratch (overfits, about 63% validation accuracy), then a frozen VGG16 with a new head (98 of 100 test images right) |
+| `pneumonia_detector.ipynb` | Classifying chest X-rays as healthy, viral pneumonia or bacterial pneumonia, comparing VGG16 with GoogLeNet |
+| `googlenet_pneumo.ipynb` | The GoogLeNet (Inception v1, with auxiliary classifiers) half of the pneumonia task as a standalone notebook |
+| `googlenet_test.ipynb` | A CIFAR-10 sanity check of the Inception v1 implementation |
+
+Each notebook opens with a short explanation of what it does and what came out of it.
 
 ## Data
 
